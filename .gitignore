@@ -1,0 +1,9 @@
+.idea/
+*.iml
+target/
+out/
+*.class
+.DS_Store
+data/
+.env
+urlcut.local.properties
