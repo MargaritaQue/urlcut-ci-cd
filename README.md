@@ -6,7 +6,43 @@
 
 Данные хранятся в памяти и после закрытия программы не сохраняются.
 
-## Запуск
+## Запуск через Docker
+
+Сначала запускаем Docker. Устанавливать Java и Maven на компьютер не нужно.
+
+### Сборка из исходного кода
+
+В папке с `Dockerfile` собираем образ и запускаем контейнер.
+
+```sh
+docker build -t urlcut:1.0 .
+docker run --rm -it urlcut:1.0
+```
+
+### Запуск готового образа из GitHub Container Registry
+
+В [GitHub Actions](https://github.com/MargaritaQue/urlcut-ci-cd/actions/workflows/ci-cd.yml) выбираем запуск из ветки `main`, в котором успешно завершилось задание `publish-image`. В разделе **Summary** можно скопировать обе команды с уже указанным тегом.
+
+Если вводим команды вручную, заменяем `ТЕГ` на тег опубликованного образа.
+
+```sh
+docker pull ghcr.io/margaritaque/urlcut-ci-cd:ТЕГ
+docker run --rm -it ghcr.io/margaritaque/urlcut-ci-cd:ТЕГ
+```
+
+### Проверка запуска
+
+Когда появится приветствие `urlcut`, вводим команды по очереди.
+
+```text
+create https://example.org 2
+list
+exit
+```
+
+Команда `create` вернёт короткую ссылку. В выводе `list` увидим `https://example.org | переходы 0/2`. Команда `exit` завершит работу приложения, а Docker удалит контейнер.
+
+## Запуск без Docker
 
 Нужна JDK 21 или новее. Команды выполняются из папки проекта.
 
